@@ -354,6 +354,16 @@
       pointer-events: none;
     }
 
+    /* --- HERO PHOTO BACKDROP (cinematic, dark navy + gold glow) --- */
+    .hero {
+      background-image:
+        linear-gradient(135deg, rgba(7, 13, 31, 0.92) 0%, rgba(14, 26, 58, 0.85) 40%, rgba(10, 17, 40, 0.9) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+
     .hero-content {
       position: relative;
       z-index: 2;
@@ -454,7 +464,7 @@
       background: rgba(14, 26, 58, 0.7);
       border: 1px solid rgba(201, 168, 76, 0.18);
       border-radius: 6px;
-      padding: 1.8rem 1.5rem;
+      padding: 0;
       transition: all 0.4s var(--transition-smooth);
       position: relative;
       overflow: hidden;
@@ -473,6 +483,7 @@
       background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
       opacity: 0;
       transition: opacity 0.4s;
+      z-index: 3;
     }
 
     .service-card:hover {
@@ -485,11 +496,39 @@
       opacity: 1;
     }
 
-    .service-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.8rem;
-      color: var(--gold-rich);
-      line-height: 1;
+    /* ---- SERVICE IMAGE ---- */
+    .service-image {
+      width: 100%;
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 5px 5px 0 0;
+      transition: transform 0.6s var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .service-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10, 17, 40, 0.0) 40%, rgba(10, 17, 40, 0.75) 100%);
+      pointer-events: none;
+    }
+
+    .service-card:hover .service-image {
+      transform: scale(1.04);
+    }
+
+    .service-content {
+      padding: 1.4rem 1.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 2;
     }
 
     .service-number {
@@ -1079,6 +1118,17 @@
     .max-w-2xl {
       max-width: 42rem;
     }
+
+    /* ---------- RESPONSIVE TWEAKS ---------- */
+    @media (max-width: 600px) {
+      .service-image {
+        height: 160px;
+      }
+      .hero-badge {
+        gap: 1rem;
+        font-size: 0.55rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1145,229 +1195,249 @@
         <div class="services-grid">
           <!-- 01 Real Estate -->
           <article class="service-card fade-up" aria-labelledby="svc-title-1">
-            <div class="service-icon" aria-hidden="true">🏛️</div>
-            <div class="service-number">01 — REAL ESTATE</div>
-            <h3 class="service-title" id="svc-title-1">Real Estate</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Property consulting</li>
-                <li>Property sourcing</li>
-                <li>Real estate transaction facilitation</li>
-                <li>Investment opportunity research</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20your%20Real%20Estate%20services." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Real%20Estate%20services." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Luxury modern villa with pool at dusk"></div>
+            <div class="service-content">
+              <div class="service-number">01 — REAL ESTATE</div>
+              <h3 class="service-title" id="svc-title-1">Real Estate</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Property consulting</li>
+                  <li>Property sourcing</li>
+                  <li>Real estate transaction facilitation</li>
+                  <li>Investment opportunity research</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20your%20Real%20Estate%20services." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Real%20Estate%20services." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 02 Arbitration & Mediation -->
           <article class="service-card fade-up" aria-labelledby="svc-title-2">
-            <div class="service-icon" aria-hidden="true">⚖️</div>
-            <div class="service-number">02 — ARBITRATION &amp; MEDIATION</div>
-            <h3 class="service-title" id="svc-title-2">Arbitration &amp; Mediation</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Real estate dispute assistance</li>
-                <li>Commercial mediation</li>
-                <li>Negotiation facilitation</li>
-                <li>Dispute resolution coordination</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Arbitration%20%26%20Mediation%20services." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Arbitration%20%26%20Mediation." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Elegant corporate meeting room with business professionals"></div>
+            <div class="service-content">
+              <div class="service-number">02 — ARBITRATION &amp; MEDIATION</div>
+              <h3 class="service-title" id="svc-title-2">Arbitration &amp; Mediation</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Real estate dispute assistance</li>
+                  <li>Commercial mediation</li>
+                  <li>Negotiation facilitation</li>
+                  <li>Dispute resolution coordination</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Arbitration%20%26%20Mediation%20services." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Arbitration%20%26%20Mediation." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 03 International Sourcing -->
           <article class="service-card fade-up" aria-labelledby="svc-title-3">
-            <div class="service-icon" aria-hidden="true">🌐</div>
-            <div class="service-number">03 — INTERNATIONAL SOURCING</div>
-            <h3 class="service-title" id="svc-title-3">International Sourcing &amp; Procurement</h3>
-            <div class="service-desc">
-              <ul>
-                <li>International supplier identification</li>
-                <li>Product and manufacturer sourcing</li>
-                <li>Supplier verification</li>
-                <li>Price comparisons</li>
-                <li>Procurement coordination</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20International%20Sourcing%20%26%20Procurement." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Sourcing%20%26%20Procurement." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Global logistics hub with shipping containers and cranes"></div>
+            <div class="service-content">
+              <div class="service-number">03 — INTERNATIONAL SOURCING</div>
+              <h3 class="service-title" id="svc-title-3">International Sourcing &amp; Procurement</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>International supplier identification</li>
+                  <li>Product and manufacturer sourcing</li>
+                  <li>Supplier verification</li>
+                  <li>Price comparisons</li>
+                  <li>Procurement coordination</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20International%20Sourcing%20%26%20Procurement." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Sourcing%20%26%20Procurement." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 04 Import & Export -->
           <article class="service-card fade-up" aria-labelledby="svc-title-4">
-            <div class="service-icon" aria-hidden="true">🚢</div>
-            <div class="service-number">04 — IMPORT &amp; EXPORT</div>
-            <h3 class="service-title" id="svc-title-4">Import &amp; Export Facilitation</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Import and export guidance</li>
-                <li>International trade coordination</li>
-                <li>Customs documentation assistance</li>
-                <li>Shipping and logistics coordination</li>
-                <li>Buyer and seller connections</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Import%20%26%20Export%20Facilitation." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Import%20%26%20Export%20services." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Cargo ship at container terminal with shipping containers"></div>
+            <div class="service-content">
+              <div class="service-number">04 — IMPORT &amp; EXPORT</div>
+              <h3 class="service-title" id="svc-title-4">Import &amp; Export Facilitation</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Import and export guidance</li>
+                  <li>International trade coordination</li>
+                  <li>Customs documentation assistance</li>
+                  <li>Shipping and logistics coordination</li>
+                  <li>Buyer and seller connections</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Import%20%26%20Export%20Facilitation." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Import%20%26%20Export%20services." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 05 Gold & Silver Education -->
           <article class="service-card fade-up" aria-labelledby="svc-title-5">
-            <div class="service-icon" aria-hidden="true">🥇</div>
-            <div class="service-number">05 — GOLD &amp; SILVER</div>
-            <h3 class="service-title" id="svc-title-5">Gold &amp; Silver Education</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Understanding precious metals</li>
-                <li>Gold purity and hallmarks</li>
-                <li>Silver quality and standards</li>
-                <li>Market prices and premiums</li>
-                <li>Physical precious metals purchasing education</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Gold%20%26%20Silver%20Education." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Gold%20%26%20Silver%20Education." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Premium gold bullion bars stacked elegantly"></div>
+            <div class="service-content">
+              <div class="service-number">05 — GOLD &amp; SILVER</div>
+              <h3 class="service-title" id="svc-title-5">Gold &amp; Silver Education</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Understanding precious metals</li>
+                  <li>Gold purity and hallmarks</li>
+                  <li>Silver quality and standards</li>
+                  <li>Market prices and premiums</li>
+                  <li>Physical precious metals purchasing education</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Gold%20%26%20Silver%20Education." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Gold%20%26%20Silver%20Education." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 06 International Business Consulting -->
           <article class="service-card fade-up" aria-labelledby="svc-title-6">
-            <div class="service-icon" aria-hidden="true">📊</div>
-            <div class="service-number">06 — BUSINESS CONSULTING</div>
-            <h3 class="service-title" id="svc-title-6">International Business Consulting</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Business connections</li>
-                <li>Commercial partnerships</li>
-                <li>Cross-border opportunities</li>
-                <li>Market research</li>
-                <li>Business development coordination</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20International%20Business%20Consulting." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Business%20Consulting." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Executive business meeting with professionals discussing strategy"></div>
+            <div class="service-content">
+              <div class="service-number">06 — BUSINESS CONSULTING</div>
+              <h3 class="service-title" id="svc-title-6">International Business Consulting</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Business connections</li>
+                  <li>Commercial partnerships</li>
+                  <li>Cross-border opportunities</li>
+                  <li>Market research</li>
+                  <li>Business development coordination</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20International%20Business%20Consulting." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Business%20Consulting." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 07 Café & Coffee Shop Management -->
           <article class="service-card fade-up" aria-labelledby="svc-title-7">
-            <div class="service-icon" aria-hidden="true">☕</div>
-            <div class="service-number">07 — CAFÉ MANAGEMENT</div>
-            <h3 class="service-title" id="svc-title-7">Café &amp; Coffee Shop Management</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Café management</li>
-                <li>Operational coordination</li>
-                <li>Staff organization</li>
-                <li>Business development</li>
-                <li>Hospitality investment opportunities</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Caf%C3%A9%20%26%20Coffee%20Shop%20Management." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Caf%C3%A9%20Management." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Luxury café interior with modern coffee shop design"></div>
+            <div class="service-content">
+              <div class="service-number">07 — CAFÉ MANAGEMENT</div>
+              <h3 class="service-title" id="svc-title-7">Café &amp; Coffee Shop Management</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Café management</li>
+                  <li>Operational coordination</li>
+                  <li>Staff organization</li>
+                  <li>Business development</li>
+                  <li>Hospitality investment opportunities</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Caf%C3%A9%20%26%20Coffee%20Shop%20Management." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Caf%C3%A9%20Management." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 08 Artist Deals & Partnerships -->
           <article class="service-card fade-up" aria-labelledby="svc-title-8">
-            <div class="service-icon" aria-hidden="true">🎵</div>
-            <div class="service-number">08 — ARTIST DEALS</div>
-            <h3 class="service-title" id="svc-title-8">Artist Deals &amp; Partnerships</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Artist and producer connections</li>
-                <li>Brand collaborations</li>
-                <li>Commercial partnerships</li>
-                <li>Booking coordination</li>
-                <li>Deal negotiation support</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Artist%20Deals%20%26%20Partnerships." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Artist%20Deals." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Music executive and artist collaborating in a professional studio"></div>
+            <div class="service-content">
+              <div class="service-number">08 — ARTIST DEALS</div>
+              <h3 class="service-title" id="svc-title-8">Artist Deals &amp; Partnerships</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Artist and producer connections</li>
+                  <li>Brand collaborations</li>
+                  <li>Commercial partnerships</li>
+                  <li>Booking coordination</li>
+                  <li>Deal negotiation support</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Artist%20Deals%20%26%20Partnerships." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Artist%20Deals." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 09 Audiovisual & Podcast Production -->
           <article class="service-card fade-up" aria-labelledby="svc-title-9">
-            <div class="service-icon" aria-hidden="true">🎙️</div>
-            <div class="service-number">09 — AUDIOVISUAL &amp; PODCAST</div>
-            <h3 class="service-title" id="svc-title-9">Audiovisual &amp; Podcast Production</h3>
-            <div class="service-desc">
-              <ul>
-                <li>Podcast production</li>
-                <li>Studio recording</li>
-                <li>Video interviews</li>
-                <li>Audio visualization</li>
-                <li>Promotional video production</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Audiovisual%20%26%20Podcast%20Production." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Podcast%20Production." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Professional podcast studio with microphone and mixing equipment"></div>
+            <div class="service-content">
+              <div class="service-number">09 — AUDIOVISUAL &amp; PODCAST</div>
+              <h3 class="service-title" id="svc-title-9">Audiovisual &amp; Podcast Production</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>Podcast production</li>
+                  <li>Studio recording</li>
+                  <li>Video interviews</li>
+                  <li>Audio visualization</li>
+                  <li>Promotional video production</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20Audiovisual%20%26%20Podcast%20Production." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20Podcast%20Production." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- 10 UGC & Digital Content -->
           <article class="service-card fade-up" aria-labelledby="svc-title-10">
-            <div class="service-icon" aria-hidden="true">📱</div>
-            <div class="service-number">10 — UGC &amp; DIGITAL CONTENT</div>
-            <h3 class="service-title" id="svc-title-10">UGC &amp; Digital Content Creation</h3>
-            <div class="service-desc">
-              <ul>
-                <li>UGC advertising</li>
-                <li>Product demonstrations</li>
-                <li>Brand storytelling</li>
-                <li>Social media content</li>
-                <li>Professional video production using Sony Alpha a6400</li>
-              </ul>
-            </div>
-            <div class="service-actions">
-              <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20UGC%20%26%20Digital%20Content%20Creation." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
-              <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20UGC%20%26%20Content%20Creation." class="service-wa" target="_blank" rel="noopener noreferrer">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
-                Inquire
-              </a>
+            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Content creator filming product with Sony Alpha a6400 camera"></div>
+            <div class="service-content">
+              <div class="service-number">10 — UGC &amp; DIGITAL CONTENT</div>
+              <h3 class="service-title" id="svc-title-10">UGC &amp; Digital Content Creation</h3>
+              <div class="service-desc">
+                <ul>
+                  <li>UGC advertising</li>
+                  <li>Product demonstrations</li>
+                  <li>Brand storytelling</li>
+                  <li>Social media content</li>
+                  <li>Professional video production using Sony Alpha a6400</li>
+                </ul>
+              </div>
+              <div class="service-actions">
+                <a href="https://wa.me/212684171564?text=Hello%20NICHE%20VANTAGE%2C%20I%27m%20interested%20in%20UGC%20%26%20Digital%20Content%20Creation." class="service-link" target="_blank" rel="noopener noreferrer">Discover This Service →</a>
+                <a href="https://wa.me/212684171564?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20UGC%20%26%20Content%20Creation." class="service-wa" target="_blank" rel="noopener noreferrer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+                  Inquire
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -1510,7 +1580,7 @@
               <div class="icon" aria-hidden="true">📸</div>
               <div>
                 <span style="font-size:0.7rem; display:block; color:var(--text-muted); letter-spacing:0.1em;">INSTAGRAM</span>
-                <a href="https://instagram.com/nichevantage" target="_blank" rel="noopener noreferrer">@nichevantage</a>
+                <a href="https://instagram.com/nichevantage_properties" target="_blank" rel="noopener noreferrer">@nichevantage_properties</a>
               </div>
             </div>
           </div>
@@ -1577,7 +1647,7 @@
           <ul>
             <li><a href="https://wa.me/212684171564" target="_blank" rel="noopener noreferrer">WhatsApp: +212684171564</a></li>
             <li><a href="https://www.nichevantageproperties.com" target="_blank" rel="noopener noreferrer">www.nichevantageproperties.com</a></li>
-            <li><a href="https://instagram.com/nichevantage" target="_blank" rel="noopener noreferrer">Instagram: @nichevantage</a></li>
+            <li><a href="https://instagram.com/nichevantage_properties" target="_blank" rel="noopener noreferrer">Instagram: @nichevantage_properties</a></li>
           </ul>
         </div>
       </div>
