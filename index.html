@@ -1,74 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niche Vantage | Private Admin</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niche Vantage | Exceptional Real Estate</title>
 <style>
-:root{--bg:#090d14;--panel:#111925;--gold:#c9a45c;--text:#f4f1ea;--muted:#a9b0ba;--line:#273241}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif;min-height:100vh}
-header{padding:22px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.brand{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold);font-size:22px}.sub{color:var(--muted);font-size:12px;letter-spacing:2px}
-main{max-width:1080px;margin:55px auto;padding:0 22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:520px;margin:0 auto;box-shadow:0 20px 70px #0007}
-h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:34px;margin:0 0 8px}h2{color:var(--gold)}p{color:var(--muted)}
-label{display:block;margin:18px 0 7px;color:#d9dce1;font-size:13px}input,select{width:100%;padding:13px;border-radius:8px;border:1px solid var(--line);background:#0b111a;color:white;font-size:15px}
-button{border:0;border-radius:8px;padding:12px 18px;background:var(--gold);color:#10141b;font-weight:bold;cursor:pointer;margin-top:18px}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.danger{background:#542c32;color:#fff}
-.full{width:100%}.hidden{display:none}.notice{font-size:12px;border-left:3px solid var(--gold);padding:10px 12px;background:#171d27;color:#c3c9d2;margin-top:18px}
-.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:25px 0}.tile{padding:18px;background:#0b111a;border:1px solid var(--line);border-radius:10px}.tile strong{display:block;color:var(--gold);font:24px Georgia,serif}
-table{width:100%;border-collapse:collapse;margin-top:20px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--gold)}
-footer{text-align:center;color:#68717d;padding:35px 15px;font-size:12px}
-@media(max-width:600px){main{margin:30px auto}.card{padding:22px}h1{font-size:28px}}
+:root{--ink:#101820;--deep:#0b1118;--gold:#c6a15b;--cream:#f4f0e8;--muted:#aeb4ba;--line:#303944}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--deep);color:#f7f4ee;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}.nav{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:absolute;top:0;left:0;right:0;z-index:2}
+.logo{font:24px Georgia,serif;letter-spacing:3px;color:var(--gold)}.navlinks{display:flex;gap:25px;font-size:12px;letter-spacing:1px;text-transform:uppercase}.navlinks a:hover{color:var(--gold)}
+.hero{min-height:690px;display:flex;align-items:center;padding:130px 8% 80px;background:linear-gradient(90deg,#080d13ee 0%,#080d1399 55%,#080d1340),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-inner{max-width:700px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px}.hero h1{font:clamp(42px,6vw,76px)/1.08 Georgia,serif;margin:20px 0}.hero p{color:#d3d4d4;line-height:1.8;max-width:530px}.btn{display:inline-block;background:var(--gold);color:#111820;padding:15px 23px;margin-top:20px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border:0;cursor:pointer}
+section{padding:85px 8%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.section-head h2{font:40px Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);max-width:420px;line-height:1.7}.properties{background:#f0ede6;color:#151b22}.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.property{background:#fff;color:#151b22}.property img{width:100%;height:230px;object-fit:cover;display:block}.property-info{padding:20px}.tag{color:#9a7738;font-size:10px;letter-spacing:2px;text-transform:uppercase}.property h3{font:24px Georgia,serif;margin:10px 0}.property p{color:#68717a;font-size:13px}.price{font-weight:bold;margin-top:18px}.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about img{width:100%;height:470px;object-fit:cover}.about h2,.contact h2{font:42px Georgia,serif}.about p,.contact p{color:var(--muted);line-height:1.9}.services{background:#121b25}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{border:1px solid var(--line);padding:25px}.service h3{font:22px Georgia,serif;color:var(--gold)}.service p{color:var(--muted);font-size:14px;line-height:1.7}.contact{background:#0e151e}.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact form{display:grid;gap:12px}.contact input,.contact textarea{width:100%;padding:15px;background:#141f2b;border:1px solid var(--line);color:white}.contact textarea{min-height:120px}footer{padding:35px 8%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8e969f;font-size:12px}.admin-trigger{border:1px solid #8f7444;background:transparent;color:var(--gold);padding:9px 12px;font-size:10px;letter-spacing:1px;cursor:pointer}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modalbox{width:min(430px,100%);background:#111a24;border:1px solid #394553;padding:30px}.modalbox h2{font:30px Georgia,serif;margin:0 0 8px}.modalbox p{color:var(--muted);font-size:13px}.modalbox label{display:block;font-size:12px;margin:15px 0 6px}.modalbox input{width:100%;padding:13px;background:#0b1118;color:white;border:1px solid #35404c}.modal-actions{display:flex;gap:10px;align-items:center}.ghost{background:transparent;border:1px solid #68717a;color:white;padding:14px 18px;cursor:pointer;margin-top:20px}.dashboard{display:none;position:fixed;inset:0;z-index:11;background:#0b1118;overflow:auto;padding:35px 6%}.dashboard.show{display:block}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:20px}.dash-card{background:#141e29;border:1px solid #303c49;padding:25px;margin:25px 0;max-width:760px}.dash-card input,.dash-card select{width:100%;padding:12px;margin:7px 0 14px;background:#0a1119;color:white;border:1px solid #35404c}.dash-card label{font-size:12px;color:#c4cbd2}.dash-card button{margin-right:8px}.dash-list{color:#d9dfe5;font-size:14px;line-height:2}
+@media(max-width:800px){.navlinks{display:none}.property-grid,.service-grid{grid-template-columns:1fr 1fr}.about,.contact-wrap{grid-template-columns:1fr}.about img{height:320px}.hero{min-height:620px}}
+@media(max-width:520px){.property-grid,.service-grid{grid-template-columns:1fr}.section-head{display:block}.hero{padding-left:7%;padding-right:7%}section{padding:65px 7%}.nav{padding:0 7%}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">NICHE VANTAGE</div><div class="sub">PRIVATE ADMINISTRATION</div></div><div class="sub">LUXURY REAL ESTATE</div></header>
-<main>
-<section id="login" class="card">
-<h1>Welcome back.</h1><p>Sign in to access your website administration.</p>
-<form id="loginForm">
-<label for="username">Username</label><input id="username" autocomplete="username" required>
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-<button class="full" type="submit">Sign in securely</button>
-<div id="error" role="alert" style="color:#f08b8b;margin-top:12px"></div>
-</form>
-<div class="notice">Preview login only: this standalone HTML demo does not provide real server-side security. Do not publish it as a protected admin system.</div>
-</section>
-<section id="dashboard" class="hidden">
-<div class="topline"><div><div class="sub">NICHE VANTAGE / CONTROL CENTER</div><h1>Admin dashboard</h1><p>Manage the content displayed on your website.</p></div><button class="secondary" id="logout">Log out</button></div>
-<div class="grid"><div class="tile"><strong>01</strong>Website overview</div><div class="tile"><strong>EN / FR / AR</strong>Languages planned</div><div class="tile"><strong>WhatsApp</strong>Enquiries channel</div></div>
-<div class="card" style="max-width:none;margin:0">
-<h2>Change admin credentials</h2><p>Set a new username and password for this browser demo.</p>
-<form id="changeForm">
-<label for="newUser">New username</label><input id="newUser" required minlength="4">
-<label for="newPass">New password</label><input id="newPass" type="password" required minlength="10">
-<button type="submit">Save new credentials</button>
-<div id="saved" style="color:#9fd3a9;margin-top:12px"></div>
-</form>
-<div class="notice">Important: credentials changed here are stored only in this browser's local storage. This is not suitable for a live business website. For genuine protection, connect a backend with hashed passwords, server-side sessions, HTTPS and access controls.</div>
-<h2 style="margin-top:35px">Website sections</h2>
-<table><tr><th>Section</th><th>Planned content</th><th>Status</th></tr>
-<tr><td>Properties</td><td>Listings, location, price, details</td><td>Demo</td></tr>
-<tr><td>Gallery</td><td>Property and brand photography</td><td>Demo</td></tr>
-<tr><td>Enquiries</td><td>Contact form and WhatsApp</td><td>Demo</td></tr>
-<tr><td>Languages</td><td>English, French, Arabic</td><td>Demo</td></tr></table>
-</div>
-</section>
-</main><footer>NICHE VANTAGE · PRIVATE ADMIN PREVIEW</footer>
+<nav class="nav"><a class="logo" href="#">NICHE VANTAGE</a><div class="navlinks"><a href="#properties">Properties</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div><a class="btn" style="margin:0;padding:12px 16px" href="#contact">Enquire</a></nav>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">Curated real estate · Morocco</div><h1>Find your place<br>in the exceptional.</h1><p>Discover distinctive homes, refined residences and considered property opportunities with Niche Vantage.</p><a class="btn" href="#properties">Explore properties</a></div></header>
+<section class="properties" id="properties"><div class="section-head"><div><div class="tag">Selected opportunities</div><h2>Featured properties</h2></div><p>A selection of inspiring spaces. Contact our team for verified availability, pricing and private viewings.</p></div>
+<div class="property-grid">
+<article class="property"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Contemporary villa"><div class="property-info"><div class="tag">Villa · Example listing</div><h3>Contemporary Villa</h3><p>Elegant architecture · Morocco</p><div class="price">Price on request</div></div></article>
+<article class="property"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Modern residence"><div class="property-info"><div class="tag">Residence · Example listing</div><h3>Modern Residence</h3><p>Light-filled interiors · Morocco</p><div class="price">Price on request</div></div></article>
+<article class="property"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80" alt="Luxury home"><div class="property-info"><div class="tag">Luxury home · Example listing</div><h3>Private Retreat</h3><p>Distinctive setting · Morocco</p><div class="price">Price on request</div></div></article>
+</div><p style="font-size:11px;color:#737b82;margin-top:24px">Demonstration listings and imagery. Replace with verified property details before publication.</p></section>
+<section id="about" class="about"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85" alt="Refined interior"><div><div class="tag">The Niche Vantage approach</div><h2>Real estate, with a considered perspective.</h2><p>We bring together thoughtful guidance, a curated property selection and a personal approach to help clients navigate their real estate journey.</p><a class="btn" href="#contact">Speak with our team</a></div></section>
+<section class="services" id="services"><div class="tag">What we do</div><h2 style="font:40px Georgia,serif">A more personal property experience.</h2><div class="service-grid"><div class="service"><h3>Property selection</h3><p>Discover homes and opportunities aligned with your priorities.</p></div><div class="service"><h3>Buyer guidance</h3><p>Clear support throughout your search and decision process.</p></div><div class="service"><h3>Property marketing</h3><p>Present distinctive properties with care and attention to detail.</p></div></div></section>
+<section class="contact" id="contact"><div class="contact-wrap"><div><div class="tag">Start a conversation</div><h2>Let’s find what’s next.</h2><p>Tell us what you are looking for and our team will get back to you.</p><p>WhatsApp: +212 684 171 564</p></div><form id="contactForm"><input id="cname" placeholder="Your name" required><input id="cemail" type="email" placeholder="Email address" required><textarea id="cmessage" placeholder="Tell us about your property search" required></textarea><button class="btn" type="submit">Send enquiry via WhatsApp</button></form></div></section>
+<footer><span>© 2026 NICHE VANTAGE · REAL ESTATE</span><span>English · Français · العربية</span><button class="admin-trigger" id="adminOpen" aria-label="Open administrator login">ADMIN ACCESS</button></footer>
+<div class="modal" id="loginModal"><div class="modalbox"><div class="tag">Restricted area</div><h2>Administrator sign in</h2><p>Sign in to manage the website. This entrance is not shown to regular visitors as a password or credential display.</p><form id="loginForm"><label for="adminUser">Username</label><input id="adminUser" autocomplete="username" required><label for="adminPass">Password</label><input id="adminPass" type="password" autocomplete="current-password" required><div id="loginError" style="color:#ef9999;font-size:12px;margin-top:10px"></div><div class="modal-actions"><button class="btn" type="submit">Sign in</button><button class="ghost" type="button" id="closeModal">Cancel</button></div></form></div></div>
+<div class="dashboard" id="dashboard"><div class="dashhead"><div><div class="logo">NICHE VANTAGE</div><h1 style="font:38px Georgia,serif">Website administration</h1></div><button class="ghost" id="dashLogout">Log out</button></div><div class="dash-card"><h2 style="font:28px Georgia,serif;color:var(--gold)">Manage featured properties</h2><p style="color:var(--muted)">Add a property card to this browser preview. It will be saved locally on this device.</p><form id="propertyForm"><label>Property title</label><input id="propTitle" required placeholder="e.g. Ocean View Residence"><label>Location</label><input id="propLocation" required placeholder="City or area"><label>Property type</label><select id="propType"><option>Villa</option><option>Apartment</option><option>Residence</option><option>Land</option><option>Other</option></select><label>Image URL</label><input id="propImage" type="url" placeholder="https://..."><button class="btn" type="submit">Add property</button></form><div id="propertyList" class="dash-list"></div></div><div class="dash-card"><h2 style="font:28px Georgia,serif;color:var(--gold)">Admin credentials</h2><p style="color:var(--muted)">Change the demo login details. These are stored only in this browser.</p><form id="credentialForm"><label>New username</label><input id="newUsername" required minlength="4"><label>New password</label><input id="newPassword" type="password" required minlength="10"><button class="btn" type="submit">Update credentials</button><span id="credentialMessage" style="font-size:12px;color:#a6d7ae"></span></form></div><p style="color:#aeb4ba;font-size:12px;max-width:800px">Security notice: this is a front-end demonstration. A real public website must use server-side authentication, secure password hashing, HTTPS and a database. Browser-only credentials and property changes are not secure and are not shared across visitors.</p></div>
 <script>
-const defaultUser='NicheAdmin_7392';
-const defaultPass='Nv!84Qz#29Lm';
-const getCreds=()=>({u:localStorage.getItem('nv_admin_user')||defaultUser,p:localStorage.getItem('nv_admin_pass')||defaultPass});
-const login=document.getElementById('login'),dashboard=document.getElementById('dashboard');
-document.getElementById('loginForm').addEventListener('submit',e=>{
- e.preventDefault();const c=getCreds();
- if(document.getElementById('username').value===c.u && document.getElementById('password').value===c.p){login.classList.add('hidden');dashboard.classList.remove('hidden');document.getElementById('error').textContent='';}
- else document.getElementById('error').textContent='Incorrect username or password. Please try again.';
-});
-document.getElementById('logout').addEventListener('click',()=>{dashboard.classList.add('hidden');login.classList.remove('hidden');document.getElementById('loginForm').reset();});
-document.getElementById('changeForm').addEventListener('submit',e=>{
- e.preventDefault();localStorage.setItem('nv_admin_user',document.getElementById('newUser').value);
- localStorage.setItem('nv_admin_pass',document.getElementById('newPass').value);
- document.getElementById('saved').textContent='Credentials updated in this browser. Sign out and use the new credentials.';
- document.getElementById('changeForm').reset();
-});
+const DEFAULT_USER='NicheAdmin_7392',DEFAULT_PASS='Nv!84Qz#29Lm';
+const creds=()=>({u:localStorage.getItem('nv_user')||DEFAULT_USER,p:localStorage.getItem('nv_pass')||DEFAULT_PASS});
+const modal=document.getElementById('loginModal'),dash=document.getElementById('dashboard');
+document.getElementById('adminOpen').onclick=()=>modal.classList.add('show');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();let c=creds();if(adminUser.value===c.u&&adminPass.value===c.p){modal.classList.remove('show');dash.classList.add('show');loginError.textContent='';renderProperties()}else loginError.textContent='Login details not recognised.'};
+document.getElementById('dashLogout').onclick=()=>{dash.classList.remove('show');adminPass.value=''};
+document.getElementById('credentialForm').onsubmit=e=>{e.preventDefault();localStorage.setItem('nv_user',newUsername.value);localStorage.setItem('nv_pass',newPassword.value);credentialMessage.textContent='Updated for this browser. Please log in again next time.';e.target.reset()};
+function getProps(){try{return JSON.parse(localStorage.getItem('nv_properties')||'[]')}catch{return []}}
+function renderProperties(){let arr=getProps();propertyList.innerHTML=arr.length?arr.map((x,i)=>`${i+1}. ${escapeHtml(x.title)} — ${escapeHtml(x.location)} (${escapeHtml(x.type)}) <button class="ghost" onclick="removeProperty(${i})" style="margin:0;padding:5px 9px">Remove</button>`).join('<br>'):'No custom properties added yet.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeProperty(i){let a=getProps();a.splice(i,1);localStorage.setItem('nv_properties',JSON.stringify(a));renderProperties()}
+document.getElementById('propertyForm').onsubmit=e=>{e.preventDefault();let a=getProps();a.push({title:propTitle.value,location:propLocation.value,type:propType.value,image:propImage.value});localStorage.setItem('nv_properties',JSON.stringify(a));e.target.reset();renderProperties()};
+document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();let msg=`Hello Niche Vantage, my name is ${cname.value}. Email: ${cemail.value}. ${cmessage.value}`;window.open('https://wa.me/212684171564?text='+encodeURIComponent(msg),'_blank')};
 </script>
 </body></html>
