@@ -1,1 +1,74 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niche Vantage | Private Admin</title>
+<style>
+:root{--bg:#090d14;--panel:#111925;--gold:#c9a45c;--text:#f4f1ea;--muted:#a9b0ba;--line:#273241}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif;min-height:100vh}
+header{padding:22px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold);font-size:22px}.sub{color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:1080px;margin:55px auto;padding:0 22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:520px;margin:0 auto;box-shadow:0 20px 70px #0007}
+h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:34px;margin:0 0 8px}h2{color:var(--gold)}p{color:var(--muted)}
+label{display:block;margin:18px 0 7px;color:#d9dce1;font-size:13px}input,select{width:100%;padding:13px;border-radius:8px;border:1px solid var(--line);background:#0b111a;color:white;font-size:15px}
+button{border:0;border-radius:8px;padding:12px 18px;background:var(--gold);color:#10141b;font-weight:bold;cursor:pointer;margin-top:18px}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.danger{background:#542c32;color:#fff}
+.full{width:100%}.hidden{display:none}.notice{font-size:12px;border-left:3px solid var(--gold);padding:10px 12px;background:#171d27;color:#c3c9d2;margin-top:18px}
+.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:25px 0}.tile{padding:18px;background:#0b111a;border:1px solid var(--line);border-radius:10px}.tile strong{display:block;color:var(--gold);font:24px Georgia,serif}
+table{width:100%;border-collapse:collapse;margin-top:20px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--gold)}
+footer{text-align:center;color:#68717d;padding:35px 15px;font-size:12px}
+@media(max-width:600px){main{margin:30px auto}.card{padding:22px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NICHE VANTAGE</div><div class="sub">PRIVATE ADMINISTRATION</div></div><div class="sub">LUXURY REAL ESTATE</div></header>
+<main>
+<section id="login" class="card">
+<h1>Welcome back.</h1><p>Sign in to access your website administration.</p>
+<form id="loginForm">
+<label for="username">Username</label><input id="username" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="full" type="submit">Sign in securely</button>
+<div id="error" role="alert" style="color:#f08b8b;margin-top:12px"></div>
+</form>
+<div class="notice">Preview login only: this standalone HTML demo does not provide real server-side security. Do not publish it as a protected admin system.</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="topline"><div><div class="sub">NICHE VANTAGE / CONTROL CENTER</div><h1>Admin dashboard</h1><p>Manage the content displayed on your website.</p></div><button class="secondary" id="logout">Log out</button></div>
+<div class="grid"><div class="tile"><strong>01</strong>Website overview</div><div class="tile"><strong>EN / FR / AR</strong>Languages planned</div><div class="tile"><strong>WhatsApp</strong>Enquiries channel</div></div>
+<div class="card" style="max-width:none;margin:0">
+<h2>Change admin credentials</h2><p>Set a new username and password for this browser demo.</p>
+<form id="changeForm">
+<label for="newUser">New username</label><input id="newUser" required minlength="4">
+<label for="newPass">New password</label><input id="newPass" type="password" required minlength="10">
+<button type="submit">Save new credentials</button>
+<div id="saved" style="color:#9fd3a9;margin-top:12px"></div>
+</form>
+<div class="notice">Important: credentials changed here are stored only in this browser's local storage. This is not suitable for a live business website. For genuine protection, connect a backend with hashed passwords, server-side sessions, HTTPS and access controls.</div>
+<h2 style="margin-top:35px">Website sections</h2>
+<table><tr><th>Section</th><th>Planned content</th><th>Status</th></tr>
+<tr><td>Properties</td><td>Listings, location, price, details</td><td>Demo</td></tr>
+<tr><td>Gallery</td><td>Property and brand photography</td><td>Demo</td></tr>
+<tr><td>Enquiries</td><td>Contact form and WhatsApp</td><td>Demo</td></tr>
+<tr><td>Languages</td><td>English, French, Arabic</td><td>Demo</td></tr></table>
+</div>
+</section>
+</main><footer>NICHE VANTAGE · PRIVATE ADMIN PREVIEW</footer>
+<script>
+const defaultUser='NicheAdmin_7392';
+const defaultPass='Nv!84Qz#29Lm';
+const getCreds=()=>({u:localStorage.getItem('nv_admin_user')||defaultUser,p:localStorage.getItem('nv_admin_pass')||defaultPass});
+const login=document.getElementById('login'),dashboard=document.getElementById('dashboard');
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();const c=getCreds();
+ if(document.getElementById('username').value===c.u && document.getElementById('password').value===c.p){login.classList.add('hidden');dashboard.classList.remove('hidden');document.getElementById('error').textContent='';}
+ else document.getElementById('error').textContent='Incorrect username or password. Please try again.';
+});
+document.getElementById('logout').addEventListener('click',()=>{dashboard.classList.add('hidden');login.classList.remove('hidden');document.getElementById('loginForm').reset();});
+document.getElementById('changeForm').addEventListener('submit',e=>{
+ e.preventDefault();localStorage.setItem('nv_admin_user',document.getElementById('newUser').value);
+ localStorage.setItem('nv_admin_pass',document.getElementById('newPass').value);
+ document.getElementById('saved').textContent='Credentials updated in this browser. Sign out and use the new credentials.';
+ document.getElementById('changeForm').reset();
+});
+</script>
+</body></html>
